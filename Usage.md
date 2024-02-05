@@ -108,9 +108,29 @@ linode-cli linodes create \
 When running certain commands, you may need to specify an argument that is nested
 in another field. These arguments can be specified using a `.` delimited path to
 the argument. For example, to create a firewall with an inbound policy of `DROP`
-and an outbound policy of `ACCEPT`, you can execute the following::
+and an outbound policy of `ACCEPT`, you can execute the following:
 ```bash
 linode-cli firewalls create --label example-firewall --rules.outbound_policy ACCEPT --rules.inbound_policy DROP
+```
+
+## Special Arguments
+
+In some cases, certain values for arguments may have unique functionality.
+
+### Null Values
+
+Arguments marked as nullable can be passed the value `null` to send an explicit null value to the Linode API:
+
+```bash
+linode-cli networking ip-update --rdns null 127.0.0.1
+```
+
+### Empty Lists
+
+List arguments can be passed the value `[]` to send an explicit empty list value to the Linode API:
+
+```bash
+linode-cli networking ip-share --linode_id 12345 --ips []
 ```
 
 ## Suppressing Defaults
@@ -132,6 +152,13 @@ In some situations, like when the CLI is out of date, it will generate a warning
 in addition to its normal output.  If these warnings can interfere with your
 scripts or you otherwise want them disabled, simply add the `--suppress-warnings`
 flag to prevent them from being emitted.
+
+## Suppressing Retries
+
+Sometimes the API responds with a error that can be ignored. For example a timeout
+or nginx response that can't be parsed correctly, by default the CLI will retry
+calls on these errors we've identified. If you'd like to disable this behavior for
+any reason use the ``--no-retry`` flag.
 
 ## Shell Completion
 

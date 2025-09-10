@@ -11,11 +11,13 @@ pip3 install linode-cli --upgrade
 ## Docker
 
 ### Token
+
 ```bash
 docker run --rm -it -e LINODE_CLI_TOKEN=$LINODE_TOKEN linode/cli:latest linodes list
 ```
 
 ### Config
+
 ```bash
 docker run --rm -it -v $HOME/.config/linode-cli:/home/cli/.config/linode-cli linode/cli:latest linodes list
 ```
@@ -23,6 +25,7 @@ docker run --rm -it -v $HOME/.config/linode-cli:/home/cli/.config/linode-cli lin
 ## GitHub Actions
 
 [Setup Linode CLI](https://github.com/marketplace/actions/setup-linode-cli) GitHub Action to automatically install and authenticate the cli in a GitHub Actions environment:
+
 ```yml
 - name: Install the Linode CLI
   uses: linode/action-linode-cli@v1
@@ -40,20 +43,23 @@ The Linode CLI is available through unofficial channels thanks to our awesome co
 brew install linode-cli
 brew upgrade linode-cli
 ```
+
 # Building from Source
 
 In order to successfully build the CLI, your system will require the following:
 
-- The `make` command
-- `python3`
-- `pip3` (to install project dependencies)
+*   The `make` command
+*   `python3`
+*   `pip3` (to install project dependencies)
 
 Before attempting a build, install python dependencies like this::
+
 ```bash
 make requirements
 ```
 
 Once everything is set up, you can initiate a build like so::
+
 ```bash
 make build
 ```

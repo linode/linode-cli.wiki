@@ -5,6 +5,7 @@ plugins come bundled with the CLI and are documented above.  Additionally, anyon
 can write and distribute plugins for the CLI - these are called Third Party Plugins.
 
 To register a Third Party Plugin, use the following command::
+
 ```bash
 linode-cli register-plugin PLUGIN_MODULE_NAME
 ```
@@ -15,6 +16,7 @@ Once registered, the command to invoke the Third Party Plugin will be printed, a
 it will appear in the plugin list when invoking `linode-cli --help`.
 
 To remove a previously registered plugin, use the following command::
+
 ```bash
 linode-cli remove-plugin PLUGIN_NAME
 ```

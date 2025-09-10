@@ -6,6 +6,7 @@ have access to a browser.
 
 To manually configure the CLI or reconfigure it if your token expires, you can
 run the `configure` command::
+
 ```bash
 linode-cli configure
 ```
@@ -13,6 +14,7 @@ linode-cli configure
 If you prefer to provide a token directly through the terminal, possibly because
 you don't have access to a browser where you're configuring the CLI, pass the
 `--token` flag to the configure command as shown::
+
 ```bash
 linode-cli configure --token
 ```
@@ -41,31 +43,32 @@ environment variable.
 If you wish to hide the API Version warning you can use the `LINODE_CLI_SUPPRESS_VERSION_WARNING`
 environment variable.
 
-You may also specify a custom configuration path using the `LINODE_CLI_CONFIG` environment variable 
-to replace the default path `~/.config/linode-cli`. 
+You may also specify a custom configuration path using the `LINODE_CLI_CONFIG` environment variable
+to replace the default path `~/.config/linode-cli`.
 
 ## Configurable API URL
 
 In some cases you may want to run linode-cli against a non-default Linode API URL.
 This can be done using the following environment variables to override certain segments of the target API URL.
 
-* `LINODE_CLI_API_HOST` - The host of the Linode API instance (e.g. `api.linode.com`)
+*   `LINODE_CLI_API_HOST` - The host of the Linode API instance (e.g. `api.linode.com`)
 
-* `LINODE_CLI_API_VERSION` - The Linode API version to use (e.g. `v4beta`)
+*   `LINODE_CLI_API_VERSION` - The Linode API version to use (e.g. `v4beta`)
 
-* `LINODE_CLI_API_SCHEME` - The request scheme to use (e.g. `https`)
+*   `LINODE_CLI_API_SCHEME` - The request scheme to use (e.g. `https`)
 
-Alternatively, these values can be configured per-user using the ``linode-cli configure`` command.
+Alternatively, these values can be configured per-user using the `linode-cli configure` command.
 
 ## Multiple Users
 
 If you use the Linode CLI to manage multiple Linode accounts, you may configure
-additional users using the ``linode-cli configure`` command.  The CLI will automatically
+additional users using the `linode-cli configure` command.  The CLI will automatically
 detect that a new user is being configured based on the token given.
 
 ## Displaying Configured Users
 
 To see what users are configured, simply run the following::
+
 ```bash
 linode-cli show-users
 ```
@@ -75,6 +78,7 @@ The user who is currently active will be indicated by an asterisk.
 ## Changing the Active User
 
 You may change the active user for all requests as follows::
+
 ```bash
 linode-cli set-user USERNAME
 ```
@@ -88,6 +92,7 @@ command.  This *will not* change the active user.
 ## Removing Configured Users
 
 To remove a user from you previously configured, run::
+
 ```bash
 linode-cli remove-user USERNAME
 ```
